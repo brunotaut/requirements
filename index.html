@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Improvement Areas — DroneDome / OSY Fly</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f7fa;
+  --bg-2:#ffffff;
+  --bg-3:#eef1f6;
+  --bg-4:#e4e9f2;
+  --border:#d0d7e3;
+  --border-2:#b8c2d4;
+  --text-1:#0f1923;
+  --text-2:#1e2d3d;
+  --text-3:#4a5568;
+  --text-4:#8896a8;
+  /* accent: deep navy */
+  --navy:#0a2240;
+  --navy-bg:#e8eef6;
+  --navy-bdr:#b3c5db;
+  /* accent: vivid red */
+  --red:#d63a2f;
+  --red-bg:#fdf0ef;
+  --red-bdr:#f2b5b0;
+  /* accent: vivid blue */
+  --blue:#1a6cf5;
+  --blue-bg:#eff5ff;
+  --blue-bdr:#b3d0fb;
+  /* accent: emerald */
+  --green:#0e7c4a;
+  --green-bg:#eaf7f0;
+  --green-bdr:#9edcc0;
+  /* accent: amber/orange */
+  --amber:#c45d00;
+  --amber-bg:#fff4e6;
+  --amber-bdr:#f9c88a;
+  /* accent: violet */
+  --purple:#5b21b6;
+  --purple-bg:#f3f0ff;
+  --purple-bdr:#c4b5fd;
+  /* accent: teal */
+  --teal:#0e7490;
+  --teal-bg:#ecfbfd;
+  --teal-bdr:#a5e3ef;
+}
+
+body{
+  font-family:'IBM Plex Sans',-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text-2);
+  line-height:1.6;
+  font-size:14px;
+  padding:48px 40px 80px;
+}
+
+.cover{max-width:1200px;margin:0 auto 48px}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--navy);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--navy)}
+h1{font-size:28px;font-weight:600;color:var(--text-1);margin-bottom:8px;letter-spacing:-.02em}
+.subtitle{color:var(--text-3);font-size:13px;max-width:640px}
+
+/* TABLE WRAPPER */
+.table-wrap{max-width:1200px;margin:0 auto;overflow-x:auto;
+  border-radius:10px;
+  box-shadow:0 1px 4px rgba(10,34,64,.08), 0 4px 20px rgba(10,34,64,.06);
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+
+/* HEADER */
+thead tr th{
+  background:var(--navy);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+  font-weight:500;
+  padding:12px 14px;
+  border:none;
+  border-right:1px solid rgba(255,255,255,.1);
+  white-space:nowrap;
+  text-align:left;
+  vertical-align:bottom;
+}
+thead tr th:last-child{border-right:none}
+thead tr th:first-child{width:175px}
+thead tr th:nth-child(2){width:215px}
+thead tr th:nth-child(3){width:185px}
+thead tr th:nth-child(4){width:215px}
+thead tr th:nth-child(5){width:195px}
+
+/* ROWS */
+tbody tr td{
+  padding:15px 14px;
+  border:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.55;
+  color:var(--text-2);
+}
+tbody tr:nth-child(odd) td{background:var(--bg-2)}
+tbody tr:nth-child(even) td{background:var(--bg-3)}
+tbody tr:hover td{background:#dce7f5}
+
+/* row accent — left border per row number */
+tbody tr:nth-child(1) td:first-child{border-left:3px solid var(--red)}
+tbody tr:nth-child(2) td:first-child{border-left:3px solid var(--red)}
+tbody tr:nth-child(3) td:first-child{border-left:3px solid var(--red)}
+tbody tr:nth-child(4) td:first-child{border-left:3px solid var(--red)}
+tbody tr:nth-child(5) td:first-child{border-left:3px solid var(--amber)}
+tbody tr:nth-child(6) td:first-child{border-left:3px solid var(--amber)}
+tbody tr:nth-child(7) td:first-child{border-left:3px solid var(--purple)}
+tbody tr:nth-child(8) td:first-child{border-left:3px solid var(--blue)}
+
+/* AREA CELL */
+.area-num{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text-4);margin-bottom:3px}
+.area-name{font-size:13px;font-weight:600;color:var(--text-1);margin-bottom:7px;line-height:1.3}
+.area-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:500}
+.badge-high{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bdr)}
+.badge-med{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bdr)}
+.badge-data{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bdr)}
+.badge-ux{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bdr)}
+
+/* DESCRIPTION CELL */
+.desc-text{font-size:12px;color:var(--text-2);line-height:1.65}
+
+/* BENCHMARKS */
+.benchmark-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.benchmark-list li{font-size:11px;color:var(--text-2);padding-left:14px;position:relative;line-height:1.5}
+.benchmark-list li::before{content:'—';position:absolute;left:0;color:var(--text-4);font-size:10px;top:1px}
+.benchmark-list li strong{color:var(--navy);font-weight:600}
+
+/* TECH SPECS */
+.spec-tag{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;padding:3px 7px;border-radius:4px;
+  border:1px solid var(--navy-bdr);
+  color:var(--navy);
+  background:var(--navy-bg);
+  margin:2px 2px 2px 0;
+  white-space:nowrap;
+}
+.spec-block{display:flex;flex-direction:column;gap:8px}
+.spec-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:8px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-4);margin-bottom:3px;
+}
+.spec-tags{display:flex;flex-wrap:wrap;gap:3px}
+
+/* COMPETITORS */
+.comp-item{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.comp-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.comp-name{font-size:12px;font-weight:600;color:var(--text-1)}
+.comp-detail{font-size:11px;color:var(--text-3);line-height:1.45}
+.comp-rank{font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:3px;font-weight:500}
+.rank-1{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bdr)}
+.rank-2{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bdr)}
+.rank-3{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bdr)}
+
+@media(max-width:900px){
+  body{padding:24px 16px 60px}
+  .table-wrap{overflow-x:scroll;border-radius:8px}
+  table{min-width:900px}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">DroneDome / OSY Fly — R&amp;D Strategy</div>
+  <h1>8 Tech Areas to Strengthen</h1>
+  <p class="subtitle">Priority improvement areas identified from competitive analysis of 14 systems. Ranked by strategic impact on our ability to win enterprise and military deployments.</p>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Short description</th>
+      <th>Benchmarks (industry bar)</th>
+      <th>Tech specs to target</th>
+      <th>Top-3 competitors leading this</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- 01 DRONE DATABASE -->
+    <tr>
+      <td>
+        <div class="area-num">01</div>
+        <div class="area-name">Drone Classification Database</div>
+        <span class="area-badge badge-high">Critical</span>
+      </td>
+      <td>
+        <p class="desc-text">Continuously updated library of drone signatures, RF fingerprints, and visual profiles covering commercial, military, DIY, and modified platforms. Without this, every detection is an unclassified "unknown" — forcing manual operator verification and slowing response below operational thresholds.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Dedrone:</strong> ~300 identified drone models, 18M+ training images</li>
+          <li><strong>Sentrycs:</strong> Protocol-level ID to serial number — model, SN, operator location within seconds</li>
+          <li><strong>DroneShield:</strong> Continuous OTA library updates — e.g. DJI OcuSync 4 added in v6.0 within weeks of DJI hardware release</li>
+          <li>Industry expectation: new commercial drone models classified within 30 days of market availability</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Coverage targets</div>
+            <div class="spec-tags">
+              <span class="spec-tag">300+ models (Year 1)</span>
+              <span class="spec-tag">1000+ models (Year 3)</span>
+              <span class="spec-tag">&lt;30 day new model onboarding</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Detection modalities</div>
+            <div class="spec-tags">
+              <span class="spec-tag">RF signature</span>
+              <span class="spec-tag">Visual profile (EO/IR)</span>
+              <span class="spec-tag">Acoustic fingerprint</span>
+              <span class="spec-tag">Flight dynamics</span>
+              <span class="spec-tag">Radar cross-section</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Architecture</div>
+            <div class="spec-tags">
+              <span class="spec-tag">OTA update pipeline</span>
+              <span class="spec-tag">Active learning from ops data</span>
+              <span class="spec-tag">Federated model updates</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Dedrone</span>
+          <div class="comp-name">DedroneTracker.AI</div>
+          <div class="comp-detail">~300 models, 18M image training set, behavior model filters virtually eliminate false positives. New models classified from field data.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Sentrycs</span>
+          <div class="comp-name">CoRF Platform</div>
+          <div class="comp-detail">Protocol-level identification to serial number — model AND operator location within seconds. Horizon Engine learns new protocols without pre-built library.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 DroneShield</span>
+          <div class="comp-name">DroneSentry-C2 + DroneOptID</div>
+          <div class="comp-detail">Continuous software updates with new drone model support. DJI OcuSync 4.0 (Air 3, Mini 4 Pro, Matrice 4) added in v6.0 within weeks of hardware release.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 02 BEHAVIOR-BASED THREAT SCORING -->
+    <tr>
+      <td>
+        <div class="area-num">02</div>
+        <div class="area-name">Behavior-Based Threat Scoring</div>
+        <span class="area-badge badge-high">Critical</span>
+      </td>
+      <td>
+        <p class="desc-text">Moving beyond presence detection to intent analysis — scoring each threat based on flight pattern, zone proximity, speed vector, and altitude profile. "Risk 94 — loitering 180m from runway threshold" is immediately actionable. "Drone at lat/lon" is not. This is what lets one operator manage a wide area without alarm fatigue.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Dedrone:</strong> Risk Intelligence scores each target from flight patterns around zones of interest — not just detection events</li>
+          <li><strong>Anduril Lattice:</strong> AI surfaces only relevant alerts — operator sees a curated queue, not a data flood</li>
+          <li><strong>Walaris AirScout:</strong> Priority queue ordered by AI confidence × threat score — camera resources auto-assigned top-down</li>
+          <li>Operational standard: alert must include risk score, not just coordinates</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Scoring inputs</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Zone proximity (m)</span>
+              <span class="spec-tag">Closing speed + vector</span>
+              <span class="spec-tag">Loiter detection</span>
+              <span class="spec-tag">Altitude profile</span>
+              <span class="spec-tag">Flight pattern history</span>
+              <span class="spec-tag">Payload inference</span>
+              <span class="spec-tag">Time of day</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Output format</div>
+            <div class="spec-tags">
+              <span class="spec-tag">0–100 Risk Score</span>
+              <span class="spec-tag">Confirmed / Probable / Unverified</span>
+              <span class="spec-tag">Human-readable rationale</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Performance target</div>
+            <div class="spec-tags">
+              <span class="spec-tag">&lt;2s score update latency</span>
+              <span class="spec-tag">False positive rate &lt;1%</span>
+              <span class="spec-tag">Score recalculated per sensor event</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Dedrone</span>
+          <div class="comp-name">Risk Intelligence</div>
+          <div class="comp-detail">Behavior model filters + neural networks. Score based on zone interaction, flight pattern, historical data. Single queue ordered by risk — one operator monitors large areas.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Anduril</span>
+          <div class="comp-name">Lattice AI engine</div>
+          <div class="comp-detail">Processes thousands of sensor inputs; surfaces only what requires operator action. The UI is quiet until a decision is needed. IBCS-M: 1 operator, multiple simultaneous threats.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Walaris</span>
+          <div class="comp-name">AirScout Verify</div>
+          <div class="comp-detail">Classification × confidence score drives camera priority queue automatically. Only Confirmed targets unlock intercept without extra confirmation step.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 03 SENSOR INTEGRATION -->
+    <tr>
+      <td>
+        <div class="area-num">03</div>
+        <div class="area-name">Sensor Integration Breadth &amp; Speed</div>
+        <span class="area-badge badge-high">Critical</span>
+      </td>
+      <td>
+        <p class="desc-text">Standardized plugin architecture so any third-party radar, SDR, acoustic sensor, or thermal camera integrates without custom engineering per device. Currently our radar is a partner dependency — a clean data contract across all sensor types reduces that exposure and lets us deploy faster at new sites.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Anduril Lattice:</strong> New sensor integrated and live-fire tested in hours — validated at Yuma Proving Ground</li>
+          <li><strong>DroneShield SensorFusionAI:</strong> Sensor-agnostic 3D fusion engine sold as standalone module — any sensor that meets the API contract appears in the map</li>
+          <li><strong>Dedrone OSGi framework:</strong> Standardized plugin framework — new sensors certified and added without platform release cycle</li>
+          <li>Target: new sensor type field-deployable within 1 working day of SDK delivery</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Sensor types to support</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Radar (AESA, pulse-Doppler)</span>
+              <span class="spec-tag">RF / SDR</span>
+              <span class="spec-tag">EO/IR PTZ cameras</span>
+              <span class="spec-tag">Acoustic arrays</span>
+              <span class="spec-tag">ADS-B receivers</span>
+              <span class="spec-tag">Lidar</span>
+              <span class="spec-tag">Sonar (maritime)</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Data contract (per sensor output)</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Position (lat/lon/alt)</span>
+              <span class="spec-tag">Speed + heading</span>
+              <span class="spec-tag">Confidence %</span>
+              <span class="spec-tag">Classification</span>
+              <span class="spec-tag">Operator location (RF)</span>
+              <span class="spec-tag">Timestamp (ms precision)</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Integration target</div>
+            <div class="spec-tags">
+              <span class="spec-tag">New sensor: &lt;8h integration</span>
+              <span class="spec-tag">Plugin SDK (C++/Python/REST)</span>
+              <span class="spec-tag">SAPIENT protocol support</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Anduril</span>
+          <div class="comp-name">Lattice SDK</div>
+          <div class="comp-detail">Open SDK with gRPC + Protobuf + REST. Any sensor publishing to the data contract appears in Lattice. New sensor integrated in hours, not weeks.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 DroneShield</span>
+          <div class="comp-name">SensorFusionAI (SFAI)</div>
+          <div class="comp-detail">Sensor-agnostic 3D fusion engine sold standalone — plug any sensor into SFAI and it appears fused in the C2 map. SAPIENT protocol for NATO interoperability.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Dedrone</span>
+          <div class="comp-name">OSGi plugin framework</div>
+          <div class="comp-detail">Industry-standard plugin framework. New sensors certified independently of platform release cycle. RF, radar, optical, acoustic all supported via unified API.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 04 SIGNALS & PROTOCOLS -->
+    <tr>
+      <td>
+        <div class="area-num">04</div>
+        <div class="area-name">Signals &amp; Protocol Coverage</div>
+        <span class="area-badge badge-high">Critical</span>
+      </td>
+      <td>
+        <p class="desc-text">Our RF layer must identify, classify, and ideally decode the link between drone and operator — protocol identity is often how we determine the drone model. Full coverage across MAVLink, DJI OcuSync, ELRS, FPV-specific standards, and encrypted/military links is the difference between detecting a drone and knowing who's flying it, where the operator is, and what mission it's on.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Sentrycs:</strong> Bit-level protocol manipulation across DJI OcuSync 1/2/3/4, extracts serial number and operator GPS from encrypted link</li>
+          <li><strong>Aaronia AARTOS:</strong> Simultaneous full-spectrum scan 400 MHz–6 GHz including frequency hoppers — detects all RF-emitting drones regardless of protocol</li>
+          <li><strong>DroneShield:</strong> New protocol support added OTA — DJI OcuSync 4.0 within weeks of hardware launch</li>
+          <li>DIY/modified drone threat drives need for protocol-agnostic detection (not just library matching)</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Commercial protocols</div>
+            <div class="spec-tags">
+              <span class="spec-tag">DJI OcuSync 1/2/3/4</span>
+              <span class="spec-tag">DJI Lightbridge</span>
+              <span class="spec-tag">DJI O3 / O4</span>
+              <span class="spec-tag">Skydio Link</span>
+              <span class="spec-tag">Autel Link</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">FPV / open protocols</div>
+            <div class="spec-tags">
+              <span class="spec-tag">MAVLink 1/2</span>
+              <span class="spec-tag">SiK / SiKLink</span>
+              <span class="spec-tag">ExpressLRS (ELRS)</span>
+              <span class="spec-tag">CRSF (TBS Crossfire)</span>
+              <span class="spec-tag">Walksnail Avatar</span>
+              <span class="spec-tag">HDZero</span>
+              <span class="spec-tag">Analog FPV (5.8GHz)</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Advanced / military</div>
+            <div class="spec-tags">
+              <span class="spec-tag">4G/LTE control links</span>
+              <span class="spec-tag">Frequency hopping (FHSS)</span>
+              <span class="spec-tag">DSSS</span>
+              <span class="spec-tag">Remote ID (US/EU/JP)</span>
+              <span class="spec-tag">Custom encrypted (unknown)</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Detection capability tiers</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Tier 1: Detect presence</span>
+              <span class="spec-tag">Tier 2: Identify protocol</span>
+              <span class="spec-tag">Tier 3: Extract metadata (SN, GPS, mode)</span>
+              <span class="spec-tag">Tier 4: Take control (Cyber-RF)</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Sentrycs</span>
+          <div class="comp-name">Cyber-over-RF (CoRF)</div>
+          <div class="comp-detail">Bit-level protocol manipulation. Extracts serial number, operator location, camera direction from encrypted links. Horizon Engine learns unknown protocols without pre-built library — covers DIY and modified drones.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Aaronia</span>
+          <div class="comp-name">AARTOS + RTSA-Suite PRO</div>
+          <div class="comp-detail">Simultaneous full-spectrum scan 400 MHz–6 GHz. Detects all RF-emitting drones including frequency-hoppers. 1° direction-finding accuracy. Also captures operator position and drone altitude.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Dedrone</span>
+          <div class="comp-name">DedroneTracker.AI RF layer</div>
+          <div class="comp-detail">RF sensor fusion with Remote ID support (US, EU, Japan). Protocol library updated OTA. Drone + pilot position from RF. Supports both known-signature and behavioral RF detection.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 05 GPS-DENIED OPERATION -->
+    <tr>
+      <td>
+        <div class="area-num">05</div>
+        <div class="area-name">GPS-Denied &amp; Contested Environment Operation</div>
+        <span class="area-badge badge-med">High priority</span>
+      </td>
+      <td>
+        <p class="desc-text">FlyMind already handles GPS-denied conditions at the interceptor level. The gap is in our C2 software and sensor fusion layer, which still assumes normal connectivity as the primary scenario. Military deployments and EW environments require the full stack — C2, sensors, and comms — to operate without GPS or internet backhaul.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Anduril Lattice:</strong> Designed from the ground up for contested environments — all processing at the edge, no cloud dependency for operational decisions</li>
+          <li><strong>Silvus StreamCaster:</strong> Self-forming MANET mesh provides the comms layer when infrastructure is absent — 550+ nodes, anti-jam EW resilience</li>
+          <li><strong>Sentrycs:</strong> Passive RF detection requires no GPS — derives positions from signal geometry (PoA/TDoA algorithms)</li>
+          <li>Military procurement standard: system must function for minimum 72h with zero external connectivity</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Navigation fallbacks</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Visual odometry</span>
+              <span class="spec-tag">INS (inertial navigation)</span>
+              <span class="spec-tag">RF triangulation (TDoA/PoA)</span>
+              <span class="spec-tag">Radar-relative positioning</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Comms resilience</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Local mesh (MANET)</span>
+              <span class="spec-tag">Air-gapped operation mode</span>
+              <span class="spec-tag">Store-and-forward events</span>
+              <span class="spec-tag">Offline map tiles</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">C2 software requirements</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Transport-agnostic backend</span>
+              <span class="spec-tag">Edge processing (no cloud dependency)</span>
+              <span class="spec-tag">Graceful degradation UI</span>
+              <span class="spec-tag">72h+ autonomous operation</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Anduril</span>
+          <div class="comp-name">Lattice edge architecture</div>
+          <div class="comp-detail">Designed for contested environments from day one. Edge computing at every node — no cloud dependency for real-time decisions. Ghost-X interceptor and Sentry towers operate without external comms.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Silvus</span>
+          <div class="comp-name">StreamCaster MANET</div>
+          <div class="comp-detail">Self-forming, self-healing mesh: 550+ nodes, 100 Mbps, anti-jam EW resilience. The answer to infrastructure-free comms. Spectrum Dominance 2.0 maintains connectivity under electronic attack.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Sentrycs</span>
+          <div class="comp-name">Passive CoRF detection</div>
+          <div class="comp-detail">GPS-independent detection via signal geometry (PoA/TDoA). No emitting required — purely passive. Works in jammed GPS environments because it derives position from RF, not satellite.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 06 SWARM -->
+    <tr>
+      <td>
+        <div class="area-num">06</div>
+        <div class="area-name">Swarm Detection &amp; Multi-Interceptor Coordination</div>
+        <span class="area-badge badge-med">High priority</span>
+      </td>
+      <td>
+        <p class="desc-text">FusionFactory predicts trajectory per drone today. The threat is shifting to coordinated multi-drone attacks with formation flying, synchronized vectors, and role differentiation (lead/decoy/strike). We need swarm pattern recognition at the detection layer and coordinated multi-interceptor assignment at the response layer — operator oversees the ensemble, AI manages the assignments.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Fortem SkyDome 5.0:</strong> Coordinates up to 5 DroneHunter interceptors against 5 simultaneous threats from single C2 — demonstrated in live-fire "5-vs-5" exercise</li>
+          <li><strong>Anduril Lattice (IBCS-M):</strong> Single operator manages multiple simultaneous C-UAS intercepts — AI handles assignment, human approves</li>
+          <li><strong>DroneShield:</strong> Multi-site enterprise coordination across geographically dispersed sensor networks</li>
+          <li>Ukraine conflict data: adversaries deploying 10–30 coordinated drones per engagement as standard tactic</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Swarm detection</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Formation pattern recognition</span>
+              <span class="spec-tag">Multi-track correlation</span>
+              <span class="spec-tag">Role classification (lead/decoy/strike)</span>
+              <span class="spec-tag">Synchronized approach detection</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Multi-interceptor coordination</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Auto-assignment (nearest + optimal)</span>
+              <span class="spec-tag">De-confliction between interceptors</span>
+              <span class="spec-tag">Priority-ordered engagement queue</span>
+              <span class="spec-tag">≥5 simultaneous intercepts</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">C2 UI requirement</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Swarm visualized as group object</span>
+              <span class="spec-tag">1 operator manages N simultaneous engagements</span>
+              <span class="spec-tag">Human approves, AI assigns</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Fortem</span>
+          <div class="comp-name">SkyDome Manager + DroneHunter 5.0</div>
+          <div class="comp-detail">5-vs-5 simultaneous intercepts demonstrated. DroneHunter 5.0 features dual cameras and enhanced autonomy specifically for swarm scenarios. Net-capture prevents collateral damage.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Anduril</span>
+          <div class="comp-name">Lattice IBCS-M</div>
+          <div class="comp-detail">Single operator manages multiple simultaneous C-UAS threats. AI handles sensor fusion, track correlation, and intercept assignment — human provides approval. Kill-chain optimization built in.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 DroneShield</span>
+          <div class="comp-name">DroneSentry-C2 Enterprise</div>
+          <div class="comp-detail">Multi-site coordination across distributed sensor networks — enables area-wide swarm detection even when individual sites see only partial picture. SensorFusionAI aggregates cross-site tracks.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 07 LEARNING LOOP -->
+    <tr>
+      <td>
+        <div class="area-num">07</div>
+        <div class="area-name">Incident Data as a Learning Loop</div>
+        <span class="area-badge badge-data">Data flywheel</span>
+      </td>
+      <td>
+        <p class="desc-text">FusionFactory stores incident data "for system learning and compliance" — but right now it's storage, not a flywheel. Every detection, classification outcome, false positive, and intercept result should feed back into improving our models automatically. Our Sim2Live synthetic data is a strong foundation; connecting it to live operational data closes the loop and builds a compounding advantage.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Dedrone:</strong> 18M+ training images built from operational deployments — each new site contributes to the global model</li>
+          <li><strong>Sentrycs Horizon Engine:</strong> Self-learning protocol detection — each encountered unknown protocol updates the global detection model in real time</li>
+          <li><strong>Palantir Maven:</strong> Operational data from 20,000+ users feeds continuous model refinement; 62 capability evolutions in 10 months during European deployment</li>
+          <li>Our Sim2Live platform provides a synthetic training foundation — connecting this to live operational data closes the loop</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Data captured per incident</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Sensor readings (all modalities)</span>
+              <span class="spec-tag">Classification result + confidence</span>
+              <span class="spec-tag">Operator actions + timing</span>
+              <span class="spec-tag">Intercept outcome</span>
+              <span class="spec-tag">False positive / negative labels</span>
+              <span class="spec-tag">Environmental conditions</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Learning pipeline</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Active learning (edge cases)</span>
+              <span class="spec-tag">Federated learning (cross-site)</span>
+              <span class="spec-tag">Sim2Live data augmentation</span>
+              <span class="spec-tag">Model versioning + rollback</span>
+              <span class="spec-tag">OTA model deployment</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Target metrics</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Classification accuracy improves with each 1000 incidents</span>
+              <span class="spec-tag">New drone type auto-classified &lt;72h from first encounter</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Dedrone</span>
+          <div class="comp-name">18M image training corpus</div>
+          <div class="comp-detail">Largest operational drone detection dataset in the industry — built from 955+ real deployments. Active learning from field encounters continuously narrows false positive rate.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 Sentrycs</span>
+          <div class="comp-name">Horizon Engine (self-learning)</div>
+          <div class="comp-detail">No pre-built signal library required — AI learns unknown protocols from RF environment in real time. Each encountered unknown strengthens the global model across all deployments.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Palantir</span>
+          <div class="comp-name">Maven operational learning</div>
+          <div class="comp-detail">62 capability evolutions in 10 months during EUCOM deployment. Data from 20,000+ users feeds continuous refinement. Deployed system gets measurably better faster than lab-trained systems.</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 08 TRAINING & SIMULATION -->
+    <tr>
+      <td>
+        <div class="area-num">08</div>
+        <div class="area-name">Operator Training &amp; Simulation Mode</div>
+        <span class="area-badge badge-ux">Differentiator</span>
+      </td>
+      <td>
+        <p class="desc-text">"Requires expert operators" is our stated market problem — yet none of the 14 systems we analyzed have a purpose-built training mode. Our Sim2Live is a strong technical foundation. Formalizing it as a product feature — synthetic scenario drills, real incident replay, AI-scored operator performance — directly solves our own market gap and is genuinely hard to copy.</p>
+      </td>
+      <td>
+        <ul class="benchmark-list">
+          <li><strong>Our own Sim2Live:</strong> Digital twin generation, synthetic threat simulation, reinforcement learning for interceptor drones — the foundation is already built</li>
+          <li><strong>DroneShield digital twin:</strong> Site planner with simulated sensor placement and coverage modeling — limited to planning, not operator training</li>
+          <li><strong>Auterion AMC:</strong> Automated pre-flight checklists reduce operator burden — but no training mode</li>
+          <li>No competitor has a purpose-built operator training and certification mode — genuine whitespace</li>
+        </ul>
+      </td>
+      <td>
+        <div class="spec-block">
+          <div>
+            <div class="spec-label">Training modes</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Synthetic scenario injection</span>
+              <span class="spec-tag">Real incident replay (anonymized)</span>
+              <span class="spec-tag">Guided exercise with scoring</span>
+              <span class="spec-tag">Free-form tabletop drill</span>
+              <span class="spec-tag">Multi-site joint exercises</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Simulation fidelity</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Digital twin of real site</span>
+              <span class="spec-tag">Synthetic sensor data injection</span>
+              <span class="spec-tag">Swarm scenarios</span>
+              <span class="spec-tag">GPS-denied conditions</span>
+              <span class="spec-tag">Degraded comms simulation</span>
+            </div>
+          </div>
+          <div>
+            <div class="spec-label">Assessment outputs</div>
+            <div class="spec-tags">
+              <span class="spec-tag">Response time per alert</span>
+              <span class="spec-tag">Decision accuracy score</span>
+              <span class="spec-tag">Operator certification record</span>
+              <span class="spec-tag">Scenario completion report</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="comp-item">
+          <span class="comp-rank rank-1">#1 Us (opportunity)</span>
+          <div class="comp-name">Sim2Live + Control Center</div>
+          <div class="comp-detail">We have the digital twin, synthetic environment, and real incident data. No competitor has packaged this as a training product. Building it turns our Sim2Live R&amp;D into a direct sales and retention tool.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-2">#2 DroneShield</span>
+          <div class="comp-name">Digital twin site planner</div>
+          <div class="comp-detail">Virtual sensor deployment planning — models coverage before physical install. Closest existing feature, but limited to configuration planning. No operator exercise or scoring capability.</div>
+        </div>
+        <div class="comp-item">
+          <span class="comp-rank rank-3">#3 Auterion AMC</span>
+          <div class="comp-name">Pre-flight safety gate</div>
+          <div class="comp-detail">Automated checklists reduce operator error at launch — a partial substitute for training. Closest pattern to onboarding reduction, but designed for drone pilots not C2 operators.</div>
+        </div>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+</body>
+</html>
